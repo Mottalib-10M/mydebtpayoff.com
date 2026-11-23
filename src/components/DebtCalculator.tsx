@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef, type ChangeEvent } from 'react';
+import { useState, useMemo, useEffect, useLayoutEffect, useRef, type ChangeEvent } from 'react';
 import {
   compareStrategies,
   type Debt,
@@ -130,6 +130,27 @@ export default function DebtCalculator({ initialDebts, initialExtra }: Props = {
     return Number.isFinite(n) ? Math.round(n).toLocaleString('en-US') : s;
   };
   const nettoie = (v: string) => v.replace(/[^\d.,]/g, '');
+  // Saisie (check-layout §6) : au focus tout le champ est selectionne, et le relachement du clic ne
+  // l'annule pas ; une valeur au-dela du plafond est ramenee au plafond et signalee (role="status").
+  const garde = useRef(false);
+  const aSelectionner = useRef<HTMLInputElement | null>(null);
+  // Apres le rendu qui remplace le montant mis en forme par le texte brut, sinon la selection est perdue.
+  useLayoutEffect(() => { if (aSelectionner.current) { aSelectionner.current.select(); aSelectionner.current = null; } });
+  const [trop, setTrop] = useState<string | null>(null);
+  const saisie = (cle: string, max: number, set: (v: string) => void) => ({
+    onFocus: (e: { currentTarget: HTMLInputElement }) => { setChampActif(cle); garde.current = true; aSelectionner.current = e.currentTarget; },
+    onMouseUp: (e: { preventDefault: () => void }) => { if (garde.current) { garde.current = false; e.preventDefault(); } },
+    onBlur: () => { garde.current = false; setChampActif(null); },
+    onChange: (e: ChangeEvent<HTMLInputElement>) => {
+      const v = nettoie(e.target.value);
+      const over = parseFloat(v.replace(/,/g, '')) > max;
+      setTrop(over ? cle : trop === cle ? null : trop);
+      set(over ? String(max) : v);
+    },
+  });
+  const plafond = (cle: string, max: number) => trop === cle
+    ? <p role="status" className="mt-1 text-xs font-medium text-amber-700">Maximum ${max.toLocaleString('en-US')}</p>
+    : null;
   const [extraPayment, setExtraPayment] = useState(initialExtra !== undefined ? String(initialExtra) : '200');
   const [strategy, setStrategy] = useState<PayoffStrategy>('avalanche');
   const [nextId, setNextId] = useState((initialDebts?.length || 3) + 1);
@@ -229,16 +250,13 @@ export default function DebtCalculator({ initialDebts, initialExtra }: Props = {
                   type="text"
                   inputMode="decimal"
                   value={affiche(debt.balance, `balance-${debt.id}`)}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                    updateDebt(debt.id, 'balance', nettoie(e.target.value))
-                  }
-                  onFocus={() => setChampActif(`balance-${debt.id}`)}
-                  onBlur={() => setChampActif(null)}
+                  {...saisie(`balance-${debt.id}`, 10_000_000, (v) => updateDebt(debt.id, 'balance', v))}
                   placeholder="5000"
                   min="0"
                   step="any"
                   className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-base"
                 />
+                {plafond(`balance-${debt.id}`, 10_000_000)}
               </div>
               <div>
                 <label htmlFor={`debt-${debt.id}-apr`} className="block text-sm font-medium text-text-muted mb-1">
@@ -266,16 +284,13 @@ export default function DebtCalculator({ initialDebts, initialExtra }: Props = {
                   type="text"
                   inputMode="decimal"
                   value={affiche(debt.minimumPayment, `min-${debt.id}`)}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                    updateDebt(debt.id, 'minimumPayment', nettoie(e.target.value))
-                  }
-                  onFocus={() => setChampActif(`min-${debt.id}`)}
-                  onBlur={() => setChampActif(null)}
+                  {...saisie(`min-${debt.id}`, 1_000_000, (v) => updateDebt(debt.id, 'minimumPayment', v))}
                   placeholder="100"
                   min="0"
                   step="any"
                   className="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-base"
                 />
+                {plafond(`min-${debt.id}`, 1_000_000)}
               </div>
               <div className="flex justify-end">
                 <button
@@ -310,14 +325,13 @@ export default function DebtCalculator({ initialDebts, initialExtra }: Props = {
             type="text"
             inputMode="decimal"
             value={affiche(extraPayment, 'extra')}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setExtraPayment(nettoie(e.target.value))}
-            onFocus={() => setChampActif('extra')}
-            onBlur={() => setChampActif(null)}
+            {...saisie('extra', 1_000_000, setExtraPayment)}
             placeholder="200"
             min="0"
             step="any"
             className="w-full sm:w-48 px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-base"
           />
+                {plafond('extra', 1_000_000)}
           <p className="text-xs text-text-muted mt-1">
             Additional amount beyond minimum payments each month
           </p>
