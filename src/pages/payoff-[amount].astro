@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Bandeau from '../components/Bandeau.astro';
 import { AMOUNT_ANGLES } from '../data/amount-angles';
 import DebtCalculator from '../components/DebtCalculator';
 import { debtScenarios, type DebtScenario } from '../lib/debt-scenarios-data';
@@ -94,19 +95,11 @@ import PayoffMechanics from '../components/PayoffMechanics.astro';
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
-  <!-- Breadcrumb -->
-  <nav class="max-w-6xl mx-auto px-4 py-3 text-sm text-text-muted" aria-label="Breadcrumb">
-    <ol class="flex items-center gap-2">
-      <li><a href="/" class="hover:text-primary transition-colors">Home</a></li>
-      <li class="before:content-['/'] before:mx-2">Pay Off {amountFormatted}</li>
-    </ol>
-  </nav>
-
   <!-- Hero -->
   {/* Premier ecran (RECETTE §5, 2026-10-11) : titre, deux lignes de reponse,
        puis le simulateur ; chiffres cles et tableaux passent juste en dessous. */}
-  <section class="bg-gradient-to-br from-primary to-primary-dark text-white py-5 sm:py-6">
-    <div class="max-w-4xl mx-auto px-4 text-center">
+  <Bandeau center crumbs={[{ label: `Pay Off ${amountFormatted}` }]}>
+    <div>
       <h1 class="text-3xl sm:text-4xl font-bold mb-2">
         How to Pay Off {amountFormatted} in Debt
       </h1>
@@ -115,7 +108,7 @@ import PayoffMechanics from '../components/PayoffMechanics.astro';
         Get a personalized payoff plan with our free calculator.
       </p>
     </div>
-  </section>
+  </Bandeau>
 
   <!-- Calculator -->
   <section data-chrome class="pt-5 pb-10 px-4 bg-surface-dark">
@@ -138,7 +131,7 @@ import PayoffMechanics from '../components/PayoffMechanics.astro';
 
   <!-- Quick Stats -->
   <section data-chrome class="py-10 px-4">
-    <div class="max-w-5xl mx-auto">
+    <div class="max-w-6xl mx-auto">
       <h2 class="text-2xl font-bold text-text mb-6 text-center">
         {amountFormatted} Payoff Snapshot (with {fmtCurrency(timeline.extraPayment)}/mo extra)
       </h2>
@@ -240,7 +233,7 @@ import PayoffMechanics from '../components/PayoffMechanics.astro';
        lecteur mais ne fait pas l'unicite de la page : celle-ci vient de
        AMOUNT_ANGLES. */}
   <section data-chrome class="py-16 px-4 bg-white">
-    <div class="max-w-4xl mx-auto prose prose-lg">
+    <div class="max-w-6xl mx-auto prose prose-lg">
       <h2 class="text-3xl font-bold text-text mb-6">
         Understanding {amountFormatted} in Debt
       </h2>
@@ -340,7 +333,7 @@ import PayoffMechanics from '../components/PayoffMechanics.astro';
   {/* §6 : ce qui ne vaut que pour ce montant. Les douze pages partageaient 80 %
        de leur texte, les chiffres etant neutralises avant comparaison. */}
   <section class="py-12 px-4 bg-white">
-    <div class="mx-auto max-w-4xl">
+    <div class="mx-auto max-w-6xl">
       {(AMOUNT_ANGLES[scenario.slug] ?? []).map((a) => (
         <div class="mb-8">
           <h2 class="text-2xl font-bold text-text mb-3">{a.heading}</h2>
@@ -352,7 +345,7 @@ import PayoffMechanics from '../components/PayoffMechanics.astro';
 
   <!-- FAQ Section -->
   <section data-chrome class="py-16 px-4">
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-6xl mx-auto">
       <h2 class="text-3xl font-bold text-text mb-8 text-center">
         Frequently Asked Questions About Paying Off {amountFormatted}
       </h2>
@@ -369,7 +362,7 @@ import PayoffMechanics from '../components/PayoffMechanics.astro';
 
   <!-- Cross-Links -->
   <section data-chrome class="py-12 px-4 bg-surface-dark">
-    <div class="max-w-5xl mx-auto">
+    <div class="max-w-6xl mx-auto">
       <!-- Adjacent amounts -->
       <div class="flex justify-between items-center mb-10">
         {prevScenario ? (
@@ -437,7 +430,7 @@ import PayoffMechanics from '../components/PayoffMechanics.astro';
 
   <!-- Sources -->
   <section data-chrome class="py-10 px-4 bg-white border-t border-border">
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-6xl mx-auto">
       <h3 class="text-lg font-bold text-text mb-4">Sources</h3>
       <ul class="space-y-2 text-sm text-text-muted">
         <li>Federal Reserve Bank of New York - <em>Quarterly Report on Household Debt and Credit</em> (2024)</li>

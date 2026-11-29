@@ -1,6 +1,7 @@
 ---
 import { CITABLE_DEBT } from '../data/citable';
 import Layout from '../layouts/Layout.astro';
+import Bandeau from '../components/Bandeau.astro';
 import DebtCalculator from '../components/DebtCalculator';
 import { debtTypes, type DebtTypeEntry } from '../lib/debt-types-data';
 import { debtScenarios } from '../lib/debt-scenarios-data';
@@ -111,19 +112,11 @@ const profil = profilType(entry);
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
-  <!-- Breadcrumb -->
-  <nav class="max-w-6xl mx-auto px-4 py-2 text-sm text-text-muted" aria-label="Breadcrumb">
-    <ol class="flex items-center gap-2">
-      <li><a href="/" class="hover:text-primary transition-colors">Home</a></li>
-      <li class="before:content-['/'] before:mx-2">{label} Payoff</li>
-    </ol>
-  </nav>
-
   {/* Premier ecran (RECETTE §5, 2026-10-11) : titre, chapeau replie sur trois
        lignes, puis le simulateur. Le reste de l'en-tete, les chiffres cles et les
        strategies passent juste en dessous, sans changement de texte. */}
-  <section class="bg-gradient-to-br from-primary to-primary-dark text-white py-4 sm:py-5">
-    <div class="max-w-4xl mx-auto px-4 text-center">
+  <Bandeau center crumbs={[{ label: `${label} Payoff` }]}>
+    <div>
       <h1 class="text-3xl sm:text-4xl font-bold mb-2">
         {label} Payoff Calculator
       </h1>
@@ -131,7 +124,7 @@ const profil = profilType(entry);
           body. The hero is one line: it does not extract. */}
       <Chapeau text={CITABLE_DEBT[slug]} id={`chapeau-${slug}`} textClass="text-white/90 leading-relaxed" moreClass="text-white" />
     </div>
-  </section>
+  </Bandeau>
 
   <!-- Calculator -->
   <section data-chrome class="pt-5 pb-10 px-4 bg-surface-dark">
@@ -148,7 +141,7 @@ const profil = profilType(entry);
   </section>
 
   <section class="pt-10 px-4">
-    <div class="max-w-4xl mx-auto text-center">
+    <div class="max-w-6xl mx-auto text-center">
       <p class="text-xl text-text-muted mb-6 max-w-2xl mx-auto">
         {description}
       </p>
@@ -162,7 +155,7 @@ const profil = profilType(entry);
 
   <!-- APR Context Card -->
   <section data-chrome class="py-10 px-4">
-    <div class="max-w-5xl mx-auto">
+    <div class="max-w-6xl mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
         <div class="bg-white rounded-xl shadow-lg border border-border p-6 text-center">
           <div class="text-sm text-text-muted mb-1">Typical APR Range</div>
@@ -201,7 +194,7 @@ const profil = profilType(entry);
 
   <!-- Detailed Content -->
   <section class="py-16 px-4 bg-white">
-    <div class="max-w-4xl mx-auto prose prose-lg">
+    <div class="max-w-6xl mx-auto prose prose-lg">
       <h2 class="text-3xl font-bold text-text mb-6">
         The Complete Guide to Paying Off {label} Debt
       </h2>
@@ -214,7 +207,7 @@ const profil = profilType(entry);
 
   <!-- FAQ Section -->
   <section data-chrome class="py-16 px-4">
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-6xl mx-auto">
       <h2 class="text-3xl font-bold text-text mb-8 text-center">
         {label} Payoff FAQ
       </h2>
@@ -231,7 +224,7 @@ const profil = profilType(entry);
 
   <!-- Cross-Links -->
   <section data-chrome class="py-12 px-4 bg-surface-dark">
-    <div class="max-w-5xl mx-auto">
+    <div class="max-w-6xl mx-auto">
       <h3 class="text-2xl font-bold text-text mb-6 text-center">Other Debt Type Guides</h3>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-12">
         {otherTypes.map((t) => (
@@ -262,7 +255,7 @@ const profil = profilType(entry);
 
   <!-- Sources -->
   <section data-chrome class="py-10 px-4 bg-white border-t border-border">
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-6xl mx-auto">
       <h3 class="text-lg font-bold text-text mb-4">Sources</h3>
       <ul class="space-y-2 text-sm text-text-muted">
         <li>Federal Reserve Board - <em>Consumer Credit Statistical Release (G.19)</em></li>

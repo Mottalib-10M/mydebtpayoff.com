@@ -2,6 +2,7 @@
 import LegalIdentity from '../../components/LegalIdentity.astro';
 import { LEGAL, CONTACT_EMAIL, GA4_ID } from '../../data/site-config';
 import Layout from '../../layouts/Layout.astro';
+import Bandeau from '../../components/Bandeau.astro';
 import '../../styles/global.css';
 import OfficialSources from '../../components/OfficialSources.astro';
 ---
@@ -10,9 +11,11 @@ import OfficialSources from '../../components/OfficialSources.astro';
   title="Legal notices for this debt payoff calculator 2026"
   description="Publisher details, editorial responsibility, terms of use and the disclaimer applying to every figure this calculator produces, plus how to raise a complaint."
 >
-  <section class="pt-2 pb-16 px-4">
+  <Bandeau>
+    <h1 class="text-3xl sm:text-4xl font-bold">Legal Disclaimer</h1>
+  </Bandeau>
+  <section class="pt-6 pb-16 px-4">
     <div class="max-w-6xl mx-auto prose prose-lg">
-      <h1 class="text-4xl font-bold text-text mb-8">Legal Disclaimer</h1>
       <p class="text-sm text-text-muted mb-8">Last updated: October 6, 2026</p>
 
       <h2 class="text-2xl font-bold text-text mt-8 mb-4">Publisher</h2>

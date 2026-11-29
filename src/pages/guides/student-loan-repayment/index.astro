@@ -1,6 +1,7 @@
 ---
 import { CITABLE } from '../../../data/citable';
 import Layout from '../../../layouts/Layout.astro';
+import Bandeau from '../../../components/Bandeau.astro';
 import Chapeau from '../../../components/Chapeau.astro';
 
 /** Une seule source pour la FAQ : le balisage et l'accordeon la partagent. */
@@ -33,16 +34,10 @@ import MiniSimAutonome from '../../../components/calc/MiniSimAutonome';
   title="Student loan repayment plans, compared honestly 2026"
   description="Standard, graduated and income-driven plans side by side: what each costs over the full term, who qualifies for forgiveness, and the tax bill that can follow."
 >
-  <article class="max-w-4xl mx-auto px-4 pt-4 pb-12 sm:pt-6">
-    <nav aria-label="Breadcrumb" class="mb-3 text-sm text-text-muted">
-      <ol class="flex items-center gap-1">
-        <li><a href="/" class="hover:text-primary transition-colors">Home</a></li>
-        <li class="before:content-['/'] before:mx-2"><a href="/guides/" class="hover:text-primary transition-colors">Guides</a></li>
-        <li class="before:content-['/'] before:mx-2">Student Loan Repayment</li>
-      </ol>
-    </nav>
-
-    <h1 class="text-[1.75rem] leading-tight sm:text-4xl font-extrabold text-text mb-3">Student Loan Repayment Plans and Strategies to Pay Off Your Loans Faster</h1>
+  <Bandeau crumbs={[{ label: 'Guides', href: '/guides/' }, { label: 'Student Loan Repayment' }]}>
+    <h1 class="text-[1.75rem] leading-tight sm:text-4xl font-extrabold">Student Loan Repayment Plans and Strategies to Pay Off Your Loans Faster</h1>
+  </Bandeau>
+  <article class="max-w-6xl mx-auto px-4 pt-6 pb-12">
       {/* §21 : the paragraph an answer engine can lift, before the rest of the
           body. The hero is one line: it does not extract. */}
       <Chapeau text={CITABLE['/guides/student-loan-repayment/']} id="chapeau-guide" textClass="text-slate-700 leading-relaxed" moreClass="text-primary" />

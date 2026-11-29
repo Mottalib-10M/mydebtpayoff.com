@@ -157,6 +157,11 @@ const ogImage = `https://mydebtpayoff.com/og/${cheminOg || 'accueil'}.png`;
       </div>
     </footer>
 
+    {/* Tableaux plus larges que l'écran : attribut data-indice-defilement sur le cadre qui défile, texte de l'indice en CSS
+        (global.css) ; jamais de nœud inséré dans un îlot React. Recalculé quand le contenu de <main> change. */}
+    <script is:inline>
+      (function(){function v(){document.querySelectorAll('main .overflow-x-auto, main .table-scroll').forEach(function(b){if(!b.querySelector('table'))return;if(b.scrollWidth-b.clientWidth>4)b.setAttribute('data-indice-defilement','');else b.removeAttribute('data-indice-defilement')})}var r=0;function w(){if(!r){r=1;requestAnimationFrame(function(){r=0;v()})}}addEventListener('load',function(){v();var m=document.querySelector('main');if(m&&window.MutationObserver)new MutationObserver(w).observe(m,{childList:true,subtree:true})});addEventListener('resize',w)})();
+    </script>
     <script is:inline>
       document.addEventListener('DOMContentLoaded', () => {
         const btn = document.getElementById('mobile-menu-btn');

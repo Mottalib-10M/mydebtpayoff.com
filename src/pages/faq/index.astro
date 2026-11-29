@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Bandeau from '../../components/Bandeau.astro';
 import '../../styles/global.css';
 
 const faqs = [
@@ -64,12 +65,14 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
   title="Debt payoff questions, answered in plain English 2026"
   description="Straight answers on interest, minimum payments, consolidation, credit scores and collections, for anyone trying to clear a balance faster than the minimum."
 >
+  <Bandeau center crumbs={[{ label: 'FAQ' }]}>
+    <h1 class="text-3xl sm:text-4xl font-bold mb-2">Debt Payoff Questions, Answered in Plain English</h1>
+    <p class="text-lg text-white/90 max-w-2xl mx-auto">
+      Every common debt payoff question answered in plain English, from strategies to using our free calculator.
+    </p>
+  </Bandeau>
   <section class="pt-6 pb-16 px-4">
-    <div class="max-w-5xl mx-auto">
-      <h1 class="text-4xl font-bold text-text text-center mb-4">Debt Payoff Questions, Answered in Plain English</h1>
-      <p class="text-lg text-text-muted text-center mb-12 max-w-2xl mx-auto">
-        Every common debt payoff question answered in plain English, from strategies to using our free calculator.
-      </p>
+    <div class="max-w-6xl mx-auto">
 <MiniSimAutonome client:visible kind="payoff" lang="en" locale="en-US" href="/" />
 
 

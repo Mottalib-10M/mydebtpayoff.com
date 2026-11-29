@@ -224,7 +224,7 @@ export default function DebtCalculator({ initialDebts, initialExtra }: Props = {
           {debtInputs.map((debt, index) => (
             <div
               key={debt.id}
-              className="grid grid-cols-2 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.2fr)_auto] gap-2 sm:gap-3 items-end p-3 bg-surface rounded-lg border border-border"
+              className="grid grid-cols-2 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto] gap-2 sm:gap-3 items-end p-3 bg-surface rounded-lg border border-border"
             >
               <div className="col-span-2 sm:col-span-1">
                 <label htmlFor={`debt-${debt.id}-name`} className="block text-sm font-medium text-text-muted mb-1">

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Bandeau from '../../components/Bandeau.astro';
 import '../../styles/global.css';
 import OfficialSources from '../../components/OfficialSources.astro';
 import { CONTACT_EMAIL, GA4_ID, LEGAL } from '../../data/site-config';
@@ -9,9 +10,11 @@ import { CONTACT_EMAIL, GA4_ID, LEGAL } from '../../data/site-config';
   title="Privacy policy for this debt payoff calculator 2026"
   description="Balances, APRs and monthly payments you enter stay in your browser. Google Analytics audience cookies, no ads, cookieless stability checks and your rights."
 >
-  <section class="pt-2 pb-16 px-4">
+  <Bandeau>
+    <h1 class="text-3xl sm:text-4xl font-bold">Privacy Policy</h1>
+  </Bandeau>
+  <section class="pt-6 pb-16 px-4">
     <div class="max-w-6xl mx-auto prose prose-lg">
-      <h1 class="text-4xl font-bold text-text mb-8">Privacy Policy</h1>
       <p class="text-sm text-text-muted mb-8">Last updated: October 17, 2026</p>
 
       <h2 class="text-2xl font-bold text-text mt-8 mb-4">The short version</h2>

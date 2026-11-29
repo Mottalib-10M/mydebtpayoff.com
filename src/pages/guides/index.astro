@@ -1,6 +1,7 @@
 ---
 import { CITABLE } from '../../data/citable';
 import Layout from '../../layouts/Layout.astro';
+import Bandeau from '../../components/Bandeau.astro';
 
 const guides = [
   {
@@ -116,7 +117,10 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
   title="Debt payoff guides: strategy, rates and recovery 2026"
   description="Guides on clearing debt faster: comparing repayment methods, negotiating rates, consolidating sensibly, and keeping a plan alive once the novelty wears off."
 >
-  <section class="mx-auto max-w-6xl px-4 pb-2">
+  <Bandeau center crumbs={[{ label: 'Guides' }]}>
+    <h1 class="text-3xl sm:text-4xl font-extrabold">Debt Payoff Guides</h1>
+  </Bandeau>
+  <section class="mx-auto max-w-6xl px-4 pt-6 pb-2">
 
     {/* §21 : the paragraph an answer engine can lift, before the rest of the
         body. The hero is one line: it does not extract. */}
@@ -146,21 +150,10 @@ import MiniSimAutonome from '../../components/calc/MiniSimAutonome';
     </p>
   </section>
 
-  <section class="max-w-6xl mx-auto px-4 py-12">
-    <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" class="mb-8 text-sm text-text-muted">
-      <ol class="flex items-center gap-1">
-        <li><a href="/" class="hover:text-primary transition-colors">Home</a></li>
-        <li class="before:content-['/'] before:mx-2">Guides</li>
-      </ol>
-    </nav>
-
-    <div class="text-center mb-12">
-      <h1 class="text-4xl font-extrabold text-text mb-4">Debt Payoff Guides</h1>
-      <p class="text-lg text-text-muted max-w-2xl mx-auto">
-        Expert guides to help you understand your options, choose the right strategy, and become debt-free faster.
-      </p>
-    </div>
+  <section class="max-w-6xl mx-auto px-4 py-8">
+    <p class="text-lg text-text-muted text-center max-w-2xl mx-auto mb-8">
+      Expert guides to help you understand your options, choose the right strategy, and become debt-free faster.
+    </p>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {guides.map((guide) => (

@@ -3,7 +3,7 @@ import { calculatePayoffSchedule, calculateTotalInterest, calculatePayoffMonths,
 import type { MiniSpec } from './mini-types';
 
 const usd = (x: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Math.round(x));
-const pct = (x: number) => `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(x)} %`;
+const pct = (x: number) => `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(x)}%`;
 const dur = (m: number) => m >= 600 ? 'never at this payment' : `${Math.floor(m / 12) ? `${Math.floor(m / 12)} yr ` : ''}${m % 12} mo`;
 const bal = (def = 5000) => ({ id: 'b', label: 'Balance', def, unit: '$', max: 5000000 });
 const apr = (def = 22.99, label = 'APR') => ({ id: 'r', label, def, unit: '%', max: 99, decimals: 2 });
@@ -20,7 +20,7 @@ const SPECS: Record<string, MiniSpec> = {
   } },
   compare: { title: 'Avalanche or snowball on your debts', cta: 'Compare both strategies', inputs: [{ id: 'e', label: 'Extra payment per month', def: 150, unit: '$', max: 100000 }], run: ({ e }) => {
     const debts: Debt[] = [{ name: 'Card', balance: 6000, apr: 24.99, minimumPayment: 180 }, { name: 'Store card', balance: 1200, apr: 18.99, minimumPayment: 40 }, { name: 'Car loan', balance: 9000, apr: 7.5, minimumPayment: 250 }];
-    const c = compareStrategies(debts, e); return { head: ['Interest saved by the avalanche', usd(c.interestSaved)], rows: [['Avalanche: debt-free in', dur(c.avalanche.payoffMonths)], ['Snowball: debt-free in', dur(c.snowball.payoffMonths)], ['Example debts', '$6,000 at 25 %, $1,200 at 19 %, $9,000 at 7.5 %']] };
+    const c = compareStrategies(debts, e); return { head: ['Interest saved by the avalanche', usd(c.interestSaved)], rows: [['Avalanche: debt-free in', dur(c.avalanche.payoffMonths)], ['Snowball: debt-free in', dur(c.snowball.payoffMonths)], ['Example debts', '$6,000 at 25%, $1,200 at 19%, $9,000 at 7.5%']] };
   } },
   consolidation: { title: 'Does a consolidation loan save you money?', cta: 'Full debt payoff calculator', inputs: [bal(15000), apr(22.99, 'Current APR'), { id: 'n', label: 'Consolidation loan APR', def: 11.5, unit: '%', max: 99, decimals: 2 }, { id: 't', label: 'Loan term in months', def: 48, unit: 'mo', max: 360 }], run: ({ b, r, n, t }) => {
     const pm = calculateMonthlyPayment(b, n, t); const loanInterest = pm * t - b; const cur = run(b, r, pm);

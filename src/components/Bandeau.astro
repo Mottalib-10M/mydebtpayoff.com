@@ -1,0 +1,23 @@
+---
+/**
+ * Bandeau unique (recette du 2026-11-28, posée le 2026-11-30) : fil d'Ariane, titre et chapeau dans un seul
+ * conteneur peint, aux couleurs de l'accueil, sur toutes les pages. Avant : fil d'Ariane sur un ruban clair au-dessus
+ * du bandeau, et pages intérieures (guides, FAQ, à propos, légales) sans bandeau, titre sur fond clair.
+ * Même largeur que l'en-tête (max-w-6xl) : titre calé sur le bord du logo.
+ */
+interface Props { crumbs?: { label: string; href?: string }[]; center?: boolean }
+const { crumbs = [], center = false } = Astro.props;
+---
+<div data-bandeau class="bg-gradient-to-br from-primary to-primary-dark text-white">
+  <div class={`max-w-6xl mx-auto px-4 pt-3 pb-6 sm:pb-7 ${center ? 'text-center' : ''}`}>
+    {crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="mb-2 text-sm text-white/90">
+        <ol class={`flex flex-wrap items-center gap-1 ${center ? 'justify-center' : ''}`}>
+          <li><a href="/" class="text-white underline underline-offset-2 decoration-white/50 hover:decoration-white">Home</a></li>
+          {crumbs.map((c) => <li class="before:content-['/'] before:mx-2">{c.href ? <a href={c.href} class="text-white underline underline-offset-2 decoration-white/50 hover:decoration-white">{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+        </ol>
+      </nav>
+    )}
+    <slot />
+  </div>
+</div>
