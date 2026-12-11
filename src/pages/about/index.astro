@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Bandeau from '../../components/Bandeau.astro';
 import OfficialSources from '../../components/OfficialSources.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
 ---
 <Layout title="Who publishes this debt payoff calculator, and why it exists" description="Who runs this calculator, where the interest formulas come from, how the rate ranges are kept current, and the limits worth knowing before you rely on a result.">
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -19,9 +20,9 @@ import OfficialSources from '../../components/OfficialSources.astro';
   <div class="max-w-6xl mx-auto px-4 py-8">
 
     <section class="mb-8">
-      <h2 class="text-xl font-semibold text-gray-800 mb-3">Who Built This Calculator</h2>
+      <h2 class="text-xl font-semibold text-gray-800 mb-3">Who Publishes This Calculator</h2>
       <p class="text-gray-700 leading-relaxed mb-4">
-        MyDebtPayoff.com was created by <strong>Radif Partners</strong>, a software engineer with a strong background in financial technology and building interactive calculator tools. Radif Partners has years of experience developing web applications that help people take control of their personal finances. His technical expertise in full-stack development and financial modeling ensures that each calculator delivers accurate, actionable results. He believes that everyone deserves access to free tools that make debt repayment strategies clear and achievable.
+        MyDebtPayoff.com is published by <strong>Radif Partners</strong> (Clermont-Ferrand, France), which builds free calculators and practical guides. The full publisher details are on the <a href="/legal/">legal page</a>; how figures are sourced and checked is explained on the <a href="/methodology/">methodology page</a>.
       </p>
     </section>
 
@@ -52,10 +53,10 @@ import OfficialSources from '../../components/OfficialSources.astro';
       </p>
     </section>
 
-    <section class="mb-8">
+    <section class="mb-8" id="contact">
       <h2 class="text-xl font-semibold text-gray-800 mb-3">Contact</h2>
       <p class="text-gray-700 leading-relaxed">
-        We value your feedback and suggestions. If you encounter any issues or have ideas for improving the calculator, please reach out through our website. Your input helps us build better tools for everyone working toward financial freedom.
+        We value your feedback and suggestions. If you encounter any issues or have ideas for improving the calculator, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Your input helps us build better tools for everyone working toward financial freedom.
       </p>
     </section>
   </div>

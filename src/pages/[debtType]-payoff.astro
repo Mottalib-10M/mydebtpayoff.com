@@ -78,7 +78,8 @@ const aprDisplay = aprLow === 0 && aprHigh === 0 ? '0% (typically interest-free)
  * de 138 a 161 caracteres. On part donc d'une base courte et on complete avec
  * une precision utile tant que la limite basse n'est pas atteinte.
  */
-const descBase = `How long ${label.toLowerCase()} take to clear at ${aprDisplay} APR in 2026, what the interest ends up costing you, and which repayment order saves the most.`;
+const sujet = slug === 'mortgage' ? 'a mortgage' : /debt$/i.test(label) ? label.toLowerCase() : `${label.toLowerCase()} debt`;
+const descBase = `How long ${sujet} takes to clear at ${aprLow === 0 && aprHigh === 0 ? '0%' : aprDisplay} APR in 2026, what the interest ends up costing you, and which repayment order saves the most.`;
 const complements = [
   ' All rates and formulas are checked against the published 2026 figures.',
   ' Rates and formulas are checked against the 2026 figures.',
@@ -259,7 +260,7 @@ const profil = profilType(entry);
       <h3 class="text-lg font-bold text-text mb-4">Sources</h3>
       <ul class="space-y-2 text-sm text-text-muted">
         <li>Federal Reserve Board - <em>Consumer Credit Statistical Release (G.19)</em></li>
-        <li>Federal Reserve Bank of New York - <em>Quarterly Report on Household Debt and Credit</em> (2024)</li>
+        <li>Federal Reserve Bank of New York - <em><a href="https://www.newyorkfed.org/microeconomics/hhdc">Quarterly Report on Household Debt and Credit</a></em> (third quarter of 2026)</li>
         <li>Consumer Financial Protection Bureau (CFPB) - <em>Consumer Credit and Debt Reports</em></li>
         <li>TransUnion - <em>Consumer Credit Trends Report</em> (2024)</li>
         <li>National Foundation for Credit Counseling (NFCC) - <em>Annual Consumer Survey</em></li>

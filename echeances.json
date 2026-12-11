@@ -1,0 +1,7 @@
+[
+  {"page": "/", "chiffre": "Taux des prets etudiants federaux 2027-28 (prets verses du 2027-07-01 au 2028-06-30)", "source": "Federal Student Aid, annonce electronique fsapartners.ed.gov apres l'adjudication du Tresor a 10 ans de mai (2026 : adjudication le 12 mai, annonce le 4 juin)", "relireLe": "2027-05-20"},
+  {"page": "/faq/", "chiffre": "Taux des prets etudiants federaux 2027-28", "source": "https://studentaid.gov/understand-aid/types/loans/interest-rates", "relireLe": "2027-05-20"},
+  {"page": "/guides/student-loan-repayment/", "chiffre": "Taux 2026-27 (6,52 / 8,07 / 9,07 %) a remplacer par 2027-28 ; fin de PAYE et ICR au plus tard le 2028-07-01", "source": "fsapartners.ed.gov, studentaid.gov", "relireLe": "2027-05-20"},
+  {"page": "/student-loan-payoff/", "chiffre": "Taux 2026-27 (6,52 / 8,07 / 9,07 %, aprHigh dans src/lib/debt-types-data.ts) a remplacer par 2027-28", "source": "fsapartners.ed.gov", "relireLe": "2027-05-20"},
+  {"page": "/credit-card-payoff/", "chiffre": "Encours cartes, pret auto, etudiants, hypothecaire, total des menages (NY Fed, T4 2026) : pages par type et accueil", "source": "https://www.newyorkfed.org/microeconomics/hhdc (rapport trimestriel, fevrier 2027)", "relireLe": "2027-02-15"}
+]

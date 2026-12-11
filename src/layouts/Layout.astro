@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import Consent from '../components/Consent.astro';
 import '../styles/global.css';
 interface Props {
@@ -13,8 +14,9 @@ const canonicalUrl = canonical ? new URL(canonical, siteUrl).href : new URL(Astr
 // §11 : la vignette de partage. Son nom suit le chemin de la page, ce que le
 // script og-cards.py de la trame respecte. Sans elle, une page partagée sortait
 // en lien nu (relevé du 2026-09-26).
-const cheminOg = (canonical ?? '/').replace(/^\/+|\/+$/g, '').replace(/\//g, '-');
-const ogImage = `https://mydebtpayoff.com/og/${cheminOg || 'accueil'}.png`;
+const cheminOg = (canonical ?? Astro.url.pathname).replace(/^\/+|\/+$/g, '').replace(/\//g, '-');
+// Page sans vignette dédiée (404…) : celle de l'accueil, jamais une adresse en 404.
+const ogImage = `https://mydebtpayoff.com/og/${cheminOg && existsSync(`public/og/${cheminOg}.png`) ? cheminOg : 'accueil'}.png`;
 ---
 
 <!doctype html>
@@ -147,6 +149,7 @@ const ogImage = `https://mydebtpayoff.com/og/${cheminOg || 'accueil'}.png`;
             <ul class="space-y-2 text-sm">
               <li><a href="/privacy/" class="text-text-muted hover:text-primary transition-colors">Privacy Policy</a></li>
               <li><a href="/legal/" class="text-text-muted hover:text-primary transition-colors">Legal Disclaimer</a></li>
+              <li><a href="/about/#contact" class="text-text-muted hover:text-primary transition-colors">Contact</a></li>
             </ul>
           </div>
         </div>

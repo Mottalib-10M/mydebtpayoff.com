@@ -141,6 +141,10 @@ function deshallow(cwd) {
   git(['fetch', '--unshallow', '--quiet']) || git(['fetch', '--unshallow', '--quiet'], cwd);
 }
 
+// Date de chaque page (chemin → AAAA-MM-JJ), lue par le sitemap pour son <lastmod> :
+// la même date git que celle affichée sur la page, jamais la date du build (IV.8.2).
+export const datesPages = new Map();
+
 export default function trustKit(opts) {
   const localeOf = (path) => {
     const l = (opts.i18n || []).find((x) => path.startsWith(x.prefix)) || opts;
@@ -175,6 +179,7 @@ export default function trustKit(opts) {
             if (/<meta[^>]+robots[^>]+noindex/i.test(html) || html.includes('data-trust-kit')) continue;
             const path = f.split('/dist')[1]?.replace(/index\.html$/, '') || '/';
             const { t, lang, about, method } = localeOf(path);
+            datesPages.set(path, date);
             const dateTexte = dateLisible(date, lang);
             const top = `<p data-trust-kit class="trust-top" style="margin:0 0 0.5rem;font-size:0.8125rem;opacity:0.8">`
               + `${t.updated} <time datetime="${date}">${dateTexte}</time></p>`;
@@ -195,7 +200,7 @@ export default function trustKit(opts) {
                   foundingDate: opts.founded, publishingPrinciples: `${opts.siteUrl}${method}`,
                   knowsAbout: AUTHOR.knowsAbout, description: AUTHOR.jobTitle },
                 { '@type': 'WebPage', url: `${opts.siteUrl}${path}`, dateModified: date,
-                  publisher: { '@id': `${opts.siteUrl}/#org` } },
+                  author: { '@id': `${opts.siteUrl}/#org` }, publisher: { '@id': `${opts.siteUrl}/#org` } },
               ],
             };
             html = enrichJsonLd(html, ld['@graph'][0], AUTHOR);
